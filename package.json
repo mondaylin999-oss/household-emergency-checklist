@@ -1,0 +1,13 @@
+{
+  "name": "doomverse-household-emergency-checklist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Household Emergency Checklist prototype for DOOMVERSE. Local demo only.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
