@@ -1,0 +1,78 @@
+{
+  "household": {
+    "name": "Riverside Flat 4B",
+    "address": "4B Riverside Court, Ward 12",
+    "meetingPoint": "North gate of Riverside Park, beside the blue notice board",
+    "notes": "Keep the paper copy of this checklist inside the kitchen drawer.",
+    "members": [
+      { "id": "m1", "name": "Asha Lin", "role": "Adult", "notes": "Holds spare keys and medicine list" },
+      { "id": "m2", "name": "Dev Lin", "role": "Adult", "notes": "Drives if roads are open" },
+      { "id": "m3", "name": "Mira Lin", "role": "Child, 9", "notes": "School bag already has a whistle" }
+    ]
+  },
+  "contacts": [
+    { "id": "c1", "name": "Ward 12 control room", "phone": "100-4412", "kind": "Local desk" },
+    { "id": "c2", "name": "Neighbour: Farah Q.", "phone": "98xxx 11002", "kind": "Nearby help" },
+    { "id": "c3", "name": "Family out of town: Ken Lin", "phone": "98xxx 77410", "kind": "Out-of-area contact" },
+    { "id": "c4", "name": "Building caretaker", "phone": "98xxx 22019", "kind": "Building" }
+  ],
+  "scenarios": [
+    {
+      "id": "gobag",
+      "title": "72-hour go-bag",
+      "summary": "Pack once, then check monthly.",
+      "items": [
+        { "id": "g1", "label": "3 litres of drinking water per person", "done": true, "owner": "Asha Lin" },
+        { "id": "g2", "label": "Dry food for 3 days", "done": true, "owner": "Dev Lin" },
+        { "id": "g3", "label": "Torch and spare batteries", "done": false, "owner": "Asha Lin" },
+        { "id": "g4", "label": "Power bank charged above 80%", "done": false, "owner": "Dev Lin" },
+        { "id": "g5", "label": "Copies of ID and insurance papers", "done": true, "owner": "Asha Lin" },
+        { "id": "g6", "label": "Cash in small notes", "done": false, "owner": "Dev Lin" },
+        { "id": "g7", "label": "Whistle and rain poncho for Mira", "done": true, "owner": "Mira Lin" }
+      ]
+    },
+    {
+      "id": "fire",
+      "title": "Fire",
+      "summary": "Leave first. Do not collect belongings.",
+      "items": [
+        { "id": "f1", "label": "Two exit routes walked with Mira", "done": true, "owner": "Asha Lin" },
+        { "id": "f2", "label": "Smoke alarm tested this month", "done": false, "owner": "Dev Lin" },
+        { "id": "f3", "label": "Meeting point agreed with every member", "done": true, "owner": "Asha Lin" },
+        { "id": "f4", "label": "Keys reachable without searching", "done": false, "owner": "Dev Lin" }
+      ]
+    },
+    {
+      "id": "flood",
+      "title": "Flood",
+      "summary": "Move valuables up before water reaches the stairwell.",
+      "items": [
+        { "id": "fl1", "label": "Documents stored above floor level", "done": true, "owner": "Asha Lin" },
+        { "id": "fl2", "label": "Sandbags or door barrier ready", "done": false, "owner": "Dev Lin" },
+        { "id": "fl3", "label": "Know the higher-ground route to Riverside Park", "done": true, "owner": "Asha Lin" },
+        { "id": "fl4", "label": "Phone numbers written on paper", "done": false, "owner": "Asha Lin" }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power cut",
+      "summary": "Stay warm, lit, and reachable.",
+      "items": [
+        { "id": "p1", "label": "Lantern fuel or charged lamps", "done": false, "owner": "Dev Lin" },
+        { "id": "p2", "label": "Fridge plan: eat perishables first", "done": true, "owner": "Asha Lin" },
+        { "id": "p3", "label": "Battery radio or offline news plan", "done": false, "owner": "Dev Lin" }
+      ]
+    },
+    {
+      "id": "medical",
+      "title": "Medical",
+      "summary": "Keep a 7-day medicine buffer.",
+      "items": [
+        { "id": "md1", "label": "Mira inhaler packed and in date", "done": true, "owner": "Asha Lin" },
+        { "id": "md2", "label": "First-aid kit restocked", "done": false, "owner": "Dev Lin" },
+        { "id": "md3", "label": "Allergy card in each go-bag", "done": true, "owner": "Asha Lin" },
+        { "id": "md4", "label": "Prescription list photographed and printed", "done": false, "owner": "Asha Lin" }
+      ]
+    }
+  ]
+}
