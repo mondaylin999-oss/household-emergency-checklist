@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>DOOMVERSE idea brief — Household Emergency Checklist</title>
+    <style>
+      @page { size: A4; margin: 18mm; }
+      body { font-family: Georgia, "Times New Roman", serif; color: #1b1408; line-height: 1.45; }
+      h1 { font-size: 28px; margin-bottom: 4px; }
+      h2 { font-size: 18px; margin-top: 22px; border-bottom: 1px solid #d8c7a4; padding-bottom: 4px; }
+      .meta { color: #5c4a32; }
+      ul { padding-left: 18px; }
+      .slide { page-break-after: always; }
+      .slide:last-child { page-break-after: auto; }
+    </style>
+  </head>
+  <body>
+    <section class="slide">
+      <p class="meta">DOOMVERSE Hackathon 2026 · Round 1 idea submission · local prototype brief</p>
+      <h1>Household Emergency Checklist</h1>
+      <p class="meta">Chosen track: Social Impact &amp; Accessibility<br />
+      Team name: Riverside Ready<br />
+      Team members: Monday Lin Paing Kee (solo)</p>
+      <h2>The problem / opportunity</h2>
+      <p>When power, water, or a safe route home fails, households lose the first hour searching for torches, medicines, papers, and each other. Paper lists go stale. Chat threads bury the meeting point. Children and older relatives cannot see who owns which task.</p>
+      <h2>Target users and why the problem matters</h2>
+      <p>The first users are small urban households, including families with children, who need a calm checklist before an evacuation or a night without power. The problem matters because delay in the first hour raises the chance of a missed medicine, a separated child, or a return into an unsafe flat.</p>
+    </section>
+    <section class="slide">
+      <h2>Proposed solution</h2>
+      <p>Household Emergency Checklist is a local web app that stores one household profile, a meeting point, emergency contacts, and scenario lists for a 72-hour go-bag, fire, flood, power cut, and medical needs. Each item has an owner. A readiness score shows what is still open.</p>
+      <h2>Existing solutions / current approach</h2>
+      <ul>
+        <li>Printed municipal leaflets that are generic and easy to lose</li>
+        <li>Notes apps with no scenario structure or household owners</li>
+        <li>News alerts that warn of danger but do not say whether the go-bag is packed</li>
+      </ul>
+      <h2>How it works / user flow</h2>
+      <ol>
+        <li>Open the household page and confirm members and the meeting point.</li>
+        <li>Choose a scenario such as fire or flood.</li>
+        <li>Tick completed items and add missing household-specific tasks.</li>
+        <li>Use the contact list and readiness score before leaving or sheltering in place.</li>
+      </ol>
+    </section>
+    <section class="slide">
+      <h2>Technology stack and project architecture</h2>
+      <ul>
+        <li>Node.js HTTP server using the standard library</li>
+        <li>HTML, CSS, and browser JavaScript frontend</li>
+        <li>Seeded JSON household data stored in the repository</li>
+        <li>No paid API, no login, no cloud database</li>
+      </ul>
+      <h2>Basic implementation approach</h2>
+      <p>The prototype loads Riverside Flat 4B as demo data, lets a reviewer tick items, add a custom task, and reset the seed. Persistence stays on the local machine so the demo runs offline after install. A later version could add printable cards, offline phone install, and neighbour sharing, still without requiring a paid service.</p>
+      <p class="meta">This PDF is the Round 1 idea document for the local prototype. It is not a submitted Unstop entry.</p>
+    </section>
+  </body>
+</html>
