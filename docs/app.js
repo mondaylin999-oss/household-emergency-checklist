@@ -3,6 +3,23 @@ const state = {
   scenarioId: 'gobag',
 };
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function initials(name) {
+  return String(name)
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('');
+}
+
 function readiness(data) {
   const items = data.scenarios.flatMap((scenario) => scenario.items);
   const done = items.filter((item) => item.done).length;
@@ -12,7 +29,7 @@ function readiness(data) {
 
 function scenarioScore(scenario) {
   const done = scenario.items.filter((item) => item.done).length;
-  return done + '/' + scenario.items.length;
+  return { done, total: scenario.items.length, label: done + '/' + scenario.items.length };
 }
 
 async function api(path, options) {
@@ -24,56 +41,98 @@ async function api(path, options) {
 
 function renderHousehold(data) {
   const members = data.household.members
-    .map((member) => '<div class="member"><div><strong>' + member.name + '</strong><div class="muted">' + member.role + '</div></div><div class="muted">' + member.notes + '</div></div>')
+    .map((member) => {
+      return (
+        '<article class="member">' +
+        '<span class="avatar" aria-hidden="true">' + escapeHtml(initials(member.name)) + '</span>' +
+        '<div><strong>' + escapeHtml(member.name) + '</strong>' +
+        '<div class="muted">' + escapeHtml(member.role) + '</div>' +
+        '<div class="member-notes">' + escapeHtml(member.notes) + '</div></div>' +
+        '</article>'
+      );
+    })
     .join('');
   document.getElementById('household-panel').innerHTML =
-    '<h2>' + data.household.name + '</h2>' +
-    '<p class="muted">' + data.household.address + '</p>' +
-    '<p><strong>Meeting point:</strong> ' + data.household.meetingPoint + '</p>' +
-    '<p class="muted">' + data.household.notes + '</p>' +
-    members;
+    '<div class="panel-head">' +
+    '<p class="kicker">Household</p>' +
+    '<h2>' + escapeHtml(data.household.name) + '</h2>' +
+    '<p class="muted">' + escapeHtml(data.household.address) + '</p>' +
+    '</div>' +
+    '<div class="meeting-banner">' +
+    '<span class="kicker">Meeting point</span>' +
+    '<strong>' + escapeHtml(data.household.meetingPoint) + '</strong>' +
+    '</div>' +
+    '<p class="household-notes muted">' + escapeHtml(data.household.notes) + '</p>' +
+    '<div class="member-grid">' + members + '</div>';
 }
 
 function renderNav(data) {
   document.getElementById('scenario-nav').innerHTML =
-    '<h2>Scenarios</h2>' +
+    '<div class="panel-head"><p class="kicker">Plans</p><h2>Scenarios</h2></div>' +
+    '<div class="scenario-list">' +
     data.scenarios.map((scenario) => {
       const active = scenario.id === state.scenarioId ? ' active' : '';
-      return '<button class="scenario-btn' + active + '" data-id="' + scenario.id + '"><strong>' + scenario.title + '</strong><div class="muted">' + scenarioScore(scenario) + ' ready</div></button>';
-    }).join('');
+      const score = scenarioScore(scenario);
+      const pct = score.total ? Math.round((score.done / score.total) * 100) : 0;
+      return (
+        '<button class="scenario-btn' + active + '" data-id="' + escapeHtml(scenario.id) + '">' +
+        '<span class="scenario-copy"><strong>' + escapeHtml(scenario.title) + '</strong>' +
+        '<span class="muted">' + score.label + ' ready</span></span>' +
+        '<span class="mini-track" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
+        '</button>'
+      );
+    }).join('') +
+    '</div>';
 }
 
 function renderChecklist(data) {
   const scenario = data.scenarios.find((entry) => entry.id === state.scenarioId) || data.scenarios[0];
   state.scenarioId = scenario.id;
+  const score = scenarioScore(scenario);
   const items = scenario.items.map((item) => {
     return '<div class="item' + (item.done ? ' done' : '') + '">' +
-      '<label><input type="checkbox" data-id="' + item.id + '"' + (item.done ? ' checked' : '') + ' />' +
-      '<span class="label">' + item.label + '</span></label>' +
-      '<span class="muted">' + item.owner + '</span></div>';
+      '<label><input type="checkbox" data-id="' + escapeHtml(item.id) + '"' + (item.done ? ' checked' : '') + ' />' +
+      '<span class="label">' + escapeHtml(item.label) + '</span></label>' +
+      '<span class="owner-chip">' + escapeHtml(item.owner) + '</span></div>';
   }).join('');
-  const owners = data.household.members.map((member) => '<option>' + member.name + '</option>').join('');
+  const owners = data.household.members.map((member) => '<option>' + escapeHtml(member.name) + '</option>').join('');
   document.getElementById('checklist-panel').innerHTML =
-    '<h2>' + scenario.title + '</h2>' +
-    '<p class="muted">' + scenario.summary + '</p>' +
-    items +
+    '<div class="panel-head checklist-head">' +
+    '<div><p class="kicker">Checklist</p><h2>' + escapeHtml(scenario.title) + '</h2>' +
+    '<p class="muted">' + escapeHtml(scenario.summary) + '</p></div>' +
+    '<p class="scenario-count">' + score.done + ' of ' + score.total + ' ready</p>' +
+    '</div>' +
+    '<div class="item-list">' + items + '</div>' +
     '<form class="add" id="add-form">' +
     '<input name="label" placeholder="Add a household item" required />' +
-    '<select name="owner">' + owners + '</select>' +
+    '<select name="owner" aria-label="Item owner">' + owners + '</select>' +
     '<button type="submit">Add item</button>' +
     '</form>';
 }
 
 function renderContacts(data) {
   document.getElementById('contacts-panel').innerHTML =
-    '<h2>Emergency contacts</h2>' +
-    data.contacts.map((contact) => '<div class="contact"><div><strong>' + contact.name + '</strong><div class="muted">' + contact.kind + '</div></div><div>' + contact.phone + '</div></div>').join('');
+    '<div class="panel-head"><p class="kicker">Reach someone</p><h2>Emergency contacts</h2></div>' +
+    '<div class="contact-grid">' +
+    data.contacts.map((contact) => {
+      return (
+        '<article class="contact">' +
+        '<div><strong>' + escapeHtml(contact.name) + '</strong>' +
+        '<div class="muted">' + escapeHtml(contact.kind) + '</div></div>' +
+        '<a class="phone" href="tel:' + escapeHtml(String(contact.phone).replace(/\s+/g, '')) + '">' +
+        escapeHtml(contact.phone) + '</a>' +
+        '</article>'
+      );
+    }).join('') +
+    '</div>';
 }
 
 function renderScore(data) {
   const score = readiness(data);
   document.getElementById('score-value').textContent = score.pct + '%';
   document.getElementById('score-detail').textContent = score.done + ' of ' + score.total + ' items ready';
+  const bar = document.getElementById('score-bar');
+  if (bar) bar.style.width = score.pct + '%';
 }
 
 function render() {

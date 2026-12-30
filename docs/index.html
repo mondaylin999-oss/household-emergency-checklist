@@ -3,39 +3,49 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10243a" />
     <title>Household Emergency Checklist</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header class="top">
-      <div>
-        <p class="eyebrow">DOOMVERSE prototype · local demo</p>
-        <h1>Household Emergency Checklist</h1>
-        <p class="lede">One household. One meeting point. A checklist that can be finished before the lights go out.</p>
-      </div>
-      <div class="score-card" id="score-card">
-        <span class="score-label">Readiness</span>
-        <strong id="score-value">—</strong>
-        <span id="score-detail">Loading seed data…</span>
-      </div>
-    </header>
+    <div class="page-shell">
+      <header class="top">
+        <div class="brand">
+          <p class="eyebrow">DOOMVERSE prototype · local demo</p>
+          <h1>Household Emergency Checklist</h1>
+          <p class="lede">One household. One meeting point. A checklist that can be finished before the lights go out.</p>
+        </div>
+        <div class="score-card" id="score-card">
+          <div class="score-copy">
+            <span class="score-label">Readiness</span>
+            <strong id="score-value">—</strong>
+            <span id="score-detail">Loading seed data…</span>
+          </div>
+          <div class="score-track" aria-hidden="true">
+            <span id="score-bar"></span>
+          </div>
+        </div>
+      </header>
 
-    <main>
-      <section class="panel household" id="household-panel"></section>
+      <main>
+        <section class="panel household" id="household-panel"></section>
 
-      <section class="layout">
-        <nav class="panel scenarios" id="scenario-nav" aria-label="Emergency scenarios"></nav>
-        <section class="panel checklist" id="checklist-panel"></section>
-      </section>
+        <section class="layout">
+          <nav class="panel scenarios" id="scenario-nav" aria-label="Emergency scenarios"></nav>
+          <section class="panel checklist" id="checklist-panel"></section>
+        </section>
 
-      <section class="panel contacts" id="contacts-panel"></section>
-    </main>
+        <section class="panel contacts" id="contacts-panel"></section>
+      </main>
 
-    <footer>
-      <button type="button" id="reset-btn">Reset demo data</button>
-      <a href="./idea-brief.pdf">Idea PDF</a>
-      <span>Seeded household: Riverside Flat 4B. No network calls.</span>
-    </footer>
+      <footer>
+        <div class="footer-actions">
+          <button type="button" id="reset-btn">Reset demo data</button>
+          <a class="pdf-link" href="./idea-brief.pdf">Idea PDF</a>
+        </div>
+        <span>Seeded household: Riverside Flat 4B. No network calls.</span>
+      </footer>
+    </div>
 
     <script src="./static-api.js"></script>
     <script src="./app.js"></script>
